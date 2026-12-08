@@ -1,0 +1,9 @@
+#!/bin/bash -l
+
+#SBATCH --qos=normal                
+#SBATCH --mem=150Gb                   
+#SBATCH --ntasks=8                   
+#SBATCH --output=calc_Rd_clim.out       
+#SBATCH --time=360                   
+
+python calc_rossby_radius.py 

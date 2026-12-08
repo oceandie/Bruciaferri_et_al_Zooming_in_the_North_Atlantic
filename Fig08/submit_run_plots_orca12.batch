@@ -1,0 +1,12 @@
+#!/bin/bash -l
+
+#SBATCH --qos=normal                
+#SBATCH --mem=200000                    
+#SBATCH --ntasks=8                   
+#SBATCH --output=bias.out       
+#SBATCH --time=360                    
+
+conda activate pyogcm
+echo `which python`
+
+python run_plots_orca12.py 

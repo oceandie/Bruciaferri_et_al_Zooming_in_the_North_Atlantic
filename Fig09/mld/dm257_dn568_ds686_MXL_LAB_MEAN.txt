@@ -1,0 +1,1 @@
+ python2.7 plot_time_series.py -noshow -runid u-dm257 u-dn568 u-ds686 -f *LAB_MXL*1m*0301*T*003*.nc -var (somxl030z10) -dir /data/users/diego.bruciaferri/done_OK/ -o dm257_dn568_ds686_MXL_LAB_MEAN -sf -1 -obs MXL_lab_mean_obs.txt

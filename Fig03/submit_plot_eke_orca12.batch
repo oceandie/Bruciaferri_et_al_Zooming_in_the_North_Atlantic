@@ -1,0 +1,12 @@
+#!/bin/bash -l
+
+#SBATCH --qos=normal                
+#SBATCH --mem=150000                    
+#SBATCH --ntasks=8                   
+#SBATCH --output=bias.out       
+#SBATCH --time=360                    
+
+conda activate pyogcm
+
+#python plot_eke_1000m_2005-2018_avg_orca12.py
+python plot_eke_upper50m_2005-2018_avg_orca12.py

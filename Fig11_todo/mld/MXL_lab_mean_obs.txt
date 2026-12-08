@@ -1,0 +1,5 @@
+ref = ifremer dataset 0.03 kg/m3 threshold
+mean = -456.82
+min = -241.88
+max = -620.13
+#1941 - 2002

@@ -1,0 +1,11 @@
+#!/bin/bash -l
+
+#SBATCH --qos=normal                
+#SBATCH --mem=200000                    
+#SBATCH --ntasks=8                   
+#SBATCH --output=bias.out       
+#SBATCH --time=360                    
+
+conda activate pyogcm
+
+python plot_sal_bias_2005-2018_avg.py

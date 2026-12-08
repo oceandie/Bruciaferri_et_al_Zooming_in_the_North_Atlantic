@@ -1,0 +1,9 @@
+#!/bin/bash -l
+
+#SBATCH --qos=normal                
+#SBATCH --mem=150000                    
+#SBATCH --ntasks=8                   
+#SBATCH --output=bias.out       
+#SBATCH --time=360                    
+
+python plot_w1000_2004-2017_avg.py 
