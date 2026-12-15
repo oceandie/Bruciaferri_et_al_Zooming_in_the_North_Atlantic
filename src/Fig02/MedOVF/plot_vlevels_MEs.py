@@ -8,12 +8,13 @@ import xarray as xr
 from xnemogcm import open_domain_cfg
 from plot_section import mpl_sec_loop
 from utils import compute_masks
+ROOT = os.environ["NATL_ZOOMS_DATA"]  # root of the Zenodo input archive (NAtl_zooms_data/)
 
 # ========================================================================
 # INPUT PARAMETERS
 
-DOMCFG_MEs = '/data/users/diego.bruciaferri/Model_Config/GOSI/AGRIF-NAtl/movf/orca20/agrif-loc_MEs/4env_4000_r045_r045/1_domain_cfg.nc'
-BATHY_MEs = '/data/users/diego.bruciaferri/Model_Config/GOSI/AGRIF-NAtl/movf/orca20/loc_MEs/bathymetry.loc_area.dep4000_pol3_sig3_itr6.MEs_4env_4000_r045_r045.nc'
+DOMCFG_MEs = ROOT + '/domains/M20/loc_MEs/1_domain_cfg.nc'
+BATHY_MEs = ROOT + '/domains/M20/loc_MEs/bathymetry.loc_area.dep4000_pol3_sig3_itr6.MEs_4env_4000_r045_r045.nc'
 
 # 2. ANALYSIS
 sec_lon1 = [-13.29 , -5.60, -1.17]

@@ -1,5 +1,6 @@
 import os
 import glob
+ROOT = os.environ["NATL_ZOOMS_DATA"]  # root of the Zenodo input archive (NAtl_zooms_data/)
 
 # Input settings -----------------------------------------------------------------
 
@@ -7,18 +8,18 @@ import glob
 plot_obs = True
 
 # b) model geometry
-domf = '/data/users/diego.bruciaferri/Model_Config/GOSI/GOSI10_input_files/p3.0/domain_cfg_MEs_novf_4env_2930_r12_r16-r075-r040-r035_it2-r030.nc'
+domf = '/path/to/zenodo_15634496/domain_cfg_MEs_novf_4env_2930_r12_r16-r075-r040-r035_it2-r030.nc'
       
-batf = '/data/users/diego.bruciaferri/Model_Config/GOSI/GOSI10_input_files/MEs_novf/025/test_bathy_dig_smooth/Diegos/edits_20241213/bathymetry.loc_area-nord_ovf_025.dep2930_sig1_stn9_itr1.MEs_novf_gosi10_025_4env_2930_r12_r16-r075-r040-r035_it2-r030.nc'
+batf = '/path/to/zenodo_15625102/bathymetry.loc_area-nord_ovf_025.dep2930_sig1_stn9_itr1.MEs_novf_gosi10_025_4env_2930_r12_r16-r075-r040-r035_it2-r030.nc'
 
 res = "1/4" 
 
 # c) main output directories
-mod_dir = ['/data/users/diego.bruciaferri/Model_Config/GOSI/AGRIF-NAtl/gosi10p3_025/outputs/u-dm257/',
-           '/data/users/diego.bruciaferri/Model_Config/GOSI/AGRIF-NAtl/gosi10-gs_r12/outputs/u-do946/',
-           '/data/users/diego.bruciaferri/Model_Config/GOSI/AGRIF-NAtl/gosi10-ls_r20/outputs/u-dt898/',
-           '/data/users/diego.bruciaferri/Model_Config/GOSI/AGRIF-NAtl/gosi10-gb_r20/outputs/loc_MEs/u-do240/',
-           '/data/users/diego.bruciaferri/Model_Config/GOSI/AGRIF-NAtl/gosi10na+/v2/outputs/u-ds686/'
+mod_dir = [ROOT + '/simulations/GOSI4/u-dm257/means/',
+           ROOT + '/simulations/GOSI4.G12/u-do946/means/',
+           ROOT + '/simulations/GOSI4.L20/u-dt898/means/',
+           ROOT + '/simulations/GOSI4.M20/u-do240/means/',
+           ROOT + '/simulations/GOSI4.NA+/u-ds686/means/'
           ]
 
 # d) output stems

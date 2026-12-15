@@ -7,9 +7,11 @@ import matplotlib.gridspec as gridspec
 import cartopy.crs as ccrs
 from cartopy.mpl.gridliner import LATITUDE_FORMATTER, LONGITUDE_FORMATTER
 import cartopy.feature as feature
+import os
+ROOT = os.environ["NATL_ZOOMS_DATA"]  # root of the Zenodo input archive (NAtl_zooms_data/)
 
-moz = "/data/users/diego.bruciaferri/Model_Config/GOSI/AGRIF-NAtl/movf/orca20/loc_MEs/bathymetry.loc_area.dep4000_pol3_sig3_itr6.MEs_4env_4000_r045_r045.nc"
-ovf = "/data/users/diego.bruciaferri/Model_Config/GOSI/GOSI10_input_files/MEs_novf/025/bathymetry.loc_area-nord_ovf_025.dep2930_sig1_stn9_itr1.nc"
+moz = ROOT + "/domains/M20/loc_MEs/bathymetry.loc_area.dep4000_pol3_sig3_itr6.MEs_4env_4000_r045_r045.nc"
+ovf = "/path/to/zenodo_15625102/bathymetry.loc_area-nord_ovf_025.dep2930_sig1_stn9_itr1.nc"
 
 ds_moz  = xr.open_dataset(moz)
 ds_ovf  = xr.open_dataset(ovf)

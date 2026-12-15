@@ -5,13 +5,15 @@ import xarray as xr
 from matplotlib import pyplot as plt
 import matplotlib.gridspec as gridspec
 from plot_diaptr_transport import read_obs_gfdl, read_observed_httrans, read_obs_calafat 
+import os
+ROOT = os.environ["NATL_ZOOMS_DATA"]  # root of the Zenodo input archive (NAtl_zooms_data/)
 
 #=======================================================================================
 
-base="/data/users/diego.bruciaferri/Model_Config/GOSI/AGRIF-NAtl"
-mht = [base+"/gosi10p3_025/outputs/u-dt945/nemo_dt945o_mean_2005-2018_mht.nc",
-       base+"/gosi10p3_12/outputs/u-du088/nemo_du088o_mean_2005-2018_mht.nc",
-       base+"/gosi10na+/v2/outputs/u-dt227/nemo_dt227o_mean_2005-2018_mht.nc"
+base=ROOT + "/simulations"
+mht = [base+"/GOSI4/u-dt945/diagnostics/mht/nemo_dt945o_mean_2005-2018_mht.nc",
+       base+"/GOSI12/u-du088/diagnostics/mht/nemo_du088o_mean_2005-2018_mht.nc",
+       base+"/GOSI4.NA+/u-dt227/diagnostics/mht/nemo_dt227o_mean_2005-2018_mht.nc"
       ]
 
 

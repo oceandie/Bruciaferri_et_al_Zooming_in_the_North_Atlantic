@@ -6,24 +6,26 @@ import cartopy.crs as ccrs
 import cmocean
 from utils import plot_field, e3_to_dep
 from scipy import interpolate
+import os
+ROOT = os.environ["NATL_ZOOMS_DATA"]  # root of the Zenodo input archive (NAtl_zooms_data/)
 
 # Input settings -----------------------------------------------------------------
 # a) WOA13v2
-woaf = '/data/users/nemo/data/observations/ocean/NOAA_WOA13v2/1955-2012/025/orca025/woa13v2.omip-clim.abs_sal_gosi10p1-025_flooded.nc'
+woaf = ROOT + '/obs/WOA13v2/orca025/woa13v2.omip-clim.abs_sal_gosi10p1-025_flooded.nc'
 
 # b) Geometry files
-domw = '/data/users/diego.bruciaferri/Model_Config/GOSI/GOSI10_input_files/p1.0/domcfg_eORCA025_v3.2_r42.nc'
+domw = ROOT + '/obs/WOA13v2/orca025/domcfg_eORCA025_v3.2_r42.nc'
 domm = [
-        '/data/users/diego.bruciaferri/Model_Config/GOSI/AGRIF-NAtl/gosi10-gs_r12/closea_gosi10p3/domain_cfg.nc',
-        '/data/users/diego.bruciaferri/Model_Config/GOSI/AGRIF-NAtl/gosi10-ls_r20/closea_gosi10p3/domain_cfg.nc',
-        '/data/users/diego.bruciaferri/Model_Config/GOSI/AGRIF-NAtl/gosi10-gb_r20/closea_gosi10p3/loc_MEs/domain_cfg.nc',
+        ROOT + '/domains/G12/domain_cfg.nc',
+        ROOT + '/domains/L20/domain_cfg.nc',
+        ROOT + '/domains/M20/loc_MEs/domain_cfg.nc',
        ]
        
 # c) main output directories
 mod_dir = [
-           '/data/users/diego.bruciaferri/Model_Config/GOSI/AGRIF-NAtl/gosi10-gs_r12/outputs/u-do946/', 
-           '/data/users/diego.bruciaferri/Model_Config/GOSI/AGRIF-NAtl/gosi10-ls_r20/outputs/u-dt898/',
-           '/data/users/diego.bruciaferri/Model_Config/GOSI/AGRIF-NAtl/gosi10-gb_r20/outputs/loc_MEs/u-do240/', 
+           ROOT + '/simulations/GOSI4.G12/u-do946/means/', 
+           ROOT + '/simulations/GOSI4.L20/u-dt898/means/',
+           ROOT + '/simulations/GOSI4.M20/u-do240/means/', 
           ]
 
 # d) output stems

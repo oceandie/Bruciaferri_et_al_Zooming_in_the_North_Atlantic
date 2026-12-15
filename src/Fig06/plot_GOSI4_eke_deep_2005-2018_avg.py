@@ -6,15 +6,17 @@ import cartopy.crs as ccrs
 import cmocean
 from utils import plot_var, e3_to_dep   
 from scipy import interpolate
+import os
+ROOT = os.environ["NATL_ZOOMS_DATA"]  # root of the Zenodo input archive (NAtl_zooms_data/)
 
 # Input settings
 # a) grid coordinates
 
-domf = ['/data/users/diego.bruciaferri/Model_Config/GOSI/GOSI10_input_files/p3.0/domain_cfg_MEs_novf_4env_2930_r12_r16-r075-r040-r035_it2-r030.nc',
+domf = ['/path/to/zenodo_15634496/domain_cfg_MEs_novf_4env_2930_r12_r16-r075-r040-r035_it2-r030.nc',
        ]
 
 # b) main output directories
-mod_dir = ['/data/users/diego.bruciaferri/Model_Config/GOSI/AGRIF-NAtl/gosi10p3_025/outputs/u-dm257/',
+mod_dir = [ROOT + '/simulations/GOSI4/u-dm257/means/',
           ]
 
 # c) output stems

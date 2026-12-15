@@ -5,11 +5,13 @@ import matplotlib.gridspec as gridspec
 import cartopy.crs as ccrs
 from cartopy.mpl.gridliner import LATITUDE_FORMATTER, LONGITUDE_FORMATTER
 import cartopy.feature as feature
+import os
+ROOT = os.environ["NATL_ZOOMS_DATA"]  # root of the Zenodo input archive (NAtl_zooms_data/)
 
-datadir = '/data/users/diego.bruciaferri/Datasets/EKE/GlobCurrent/monthly'
+datadir = ROOT + '/obs/GlobCurrent/Currents'
 stem1="cmems_obs-mob_glo_phy-cur_my_0.25deg_P1"
 stem2="-m_multi-vars_179.88W-179.88E_89.88S-89.88N_0.00m_"
-domf = '/data/users/diego.bruciaferri/Model_Config/GOSI/GOSI10_input_files/p3.0/domain_cfg_MEs_novf_4env_2930_r12_r16-r075-r040-r035_it2-r030.nc'
+domf = '/path/to/zenodo_15634496/domain_cfg_MEs_novf_4env_2930_r12_r16-r075-r040-r035_it2-r030.nc'
 
 # Loading domain geometry ------------------------------------------------------
 ds_d = xr.open_dataset(domf).rename_dims({'nav_lev':'z'}).squeeze()

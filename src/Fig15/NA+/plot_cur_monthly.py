@@ -5,21 +5,23 @@ import matplotlib.gridspec as gridspec
 import cartopy.crs as ccrs
 from cartopy.mpl.gridliner import LATITUDE_FORMATTER, LONGITUDE_FORMATTER
 import cartopy.feature as feature
+import os
+ROOT = os.environ["NATL_ZOOMS_DATA"]  # root of the Zenodo input archive (NAtl_zooms_data/)
 
 # Input settings
 
 # a) grid coordinates
 
-domf = ['/data/users/diego.bruciaferri/Model_Config/GOSI/GOSI10_input_files/p3.0/domain_cfg_MEs_novf_4env_2930_r12_r16-r075-r040-r035_it2-r030.nc',
-        '/data/users/diego.bruciaferri/Model_Config/GOSI/AGRIF-NAtl/gosi10na+/v2/domain_cfg.nc',
-        '/data/users/diego.bruciaferri/Model_Config/GOSI/GOSI10_input_files/eORCA12/p3.0/domain_cfg_12_MEs_novf_4env_2930_r12_r16-r075-r040-r035-r030-r025-r020-r015_itr3-r010.nc',
+domf = ['/path/to/zenodo_15634496/domain_cfg_MEs_novf_4env_2930_r12_r16-r075-r040-r035_it2-r030.nc',
+        ROOT + '/domains/NA+/domain_cfg.nc',
+        '/path/to/zenodo_25010184/domain_cfg_12_MEs_novf_4env_2930_r12_r16-r075-r040-r035-r030-r025-r020-r015_itr3-r010.nc',
         ]
 
 
 # b) output directory
-mod_dir = ['/data/scratch/diego.bruciaferri/MARINE_VAL/u-dm257/',
-           '/data/scratch/diego.bruciaferri/MARINE_VAL/u-ds686/mm/',
-           '/data/scratch/diego.bruciaferri/MARINE_VAL/u-dn568/'
+mod_dir = [ROOT + '/simulations/GOSI4/u-dm257/monthly/',
+           ROOT + '/simulations/GOSI4.NA+/u-ds686/monthly/',
+           ROOT + '/simulations/GOSI12/u-dn568/monthly/'
           ]
 
 

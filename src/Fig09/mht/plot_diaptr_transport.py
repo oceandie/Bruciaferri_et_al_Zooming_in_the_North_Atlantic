@@ -5,6 +5,7 @@ import matplotlib.pyplot as plt
 import glob
 from matplotlib.lines import Line2D
 import xarray as xr
+ROOT = os.environ["NATL_ZOOMS_DATA"]  # root of the Zenodo input archive (NAtl_zooms_data/)
 
 dir_put = '/data/scratch/malcolm.roberts/{suite}/NHT'
 colours = ['blue', 'red', 'green']
@@ -71,14 +72,14 @@ def read_obs(basin, annual_data=False):
     return mht_atl_obs_mean, obs_lat
     
 def read_obs_gfdl(basin):
-    fname = '/home/users/malcolm.roberts/workspace/tenten/variability/heat_transport/Fig06/Trenberth2019_transports.nc'
+    fname = ROOT + '/obs/heat_transport/Trenberth2019_transports.nc'
     ds = xr.open_dataset(fname)
     if basin == 0:
         t19_transport = ds['ocean_transport']
     elif basin == 1:
         t19_transport = ds['atlantic_transport']
 
-    fname = '/home/users/malcolm.roberts/workspace/tenten/variability/heat_transport/Fig06/Trenberth_and_Caron_Heat_Transport.nc'
+    fname = ROOT + '/obs/heat_transport/Trenberth_and_Caron_Heat_Transport.nc'
     ds = xr.open_dataset(fname)
     if basin == 0:
         t01_transport = ds['OTn']

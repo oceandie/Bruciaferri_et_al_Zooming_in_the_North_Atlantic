@@ -12,8 +12,8 @@ from utils import compute_masks
 # ========================================================================
 # INPUT PARAMETERS
 
-DOMCFG_MEs = '/data/users/diego.bruciaferri/Model_Config/GOSI/GOSI10_input_files/p3.0/domain_cfg_MEs_novf_4env_2930_r12_r16-r075-r040-r035_it2-r030.nc'
-BATHY_MEs = '/data/users/diego.bruciaferri/Model_Config/GOSI/GOSI10_input_files/p3.0/bathymetry.loc_area-nord_ovf_025.dep2930_sig1_stn9_itr1.MEs_novf_gosi10_025_4env_2930_r12_r16-r075-r040-r035_it2-r030.nc'
+DOMCFG_MEs = '/path/to/zenodo_15634496/domain_cfg_MEs_novf_4env_2930_r12_r16-r075-r040-r035_it2-r030.nc'
+BATHY_MEs = '/path/to/zenodo_15625102/bathymetry.loc_area-nord_ovf_025.dep2930_sig1_stn9_itr1.MEs_novf_gosi10_025_4env_2930_r12_r16-r075-r040-r035_it2-r030.nc'
 
 # 2. ANALYSIS
 # Iceland-Faroe Ridge

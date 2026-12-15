@@ -7,19 +7,21 @@ import cartopy.crs as ccrs
 import cmocean
 from utils import compute_masks, plot_var   
 from lib import get_ij_from_lon_lat, get_poly_area_ij
+import os
+ROOT = os.environ["NATL_ZOOMS_DATA"]  # root of the Zenodo input archive (NAtl_zooms_data/)
 
 # Input settings
 # a) grid coordinates
 
-domf = ['/data/users/diego.bruciaferri/Model_Config/GOSI/GOSI10_input_files/p3.0/domain_cfg_MEs_novf_4env_2930_r12_r16-r075-r040-r035_it2-r030.nc',
-        '/data/users/diego.bruciaferri/Model_Config/GOSI/AGRIF-NAtl/gosi10-ls_r20/closea_gosi10p3/1_domain_cfg.nc',
-        '/data/users/diego.bruciaferri/Model_Config/GOSI/GOSI10_input_files/eORCA12/p3.0/domain_cfg_12_MEs_novf_4env_2930_r12_r16-r075-r040-r035-r030-r025-r020-r015_itr3-r010.nc'       
+domf = ['/path/to/zenodo_15634496/domain_cfg_MEs_novf_4env_2930_r12_r16-r075-r040-r035_it2-r030.nc',
+        ROOT + '/domains/L20/1_domain_cfg.nc',
+        '/path/to/zenodo_25010184/domain_cfg_12_MEs_novf_4env_2930_r12_r16-r075-r040-r035-r030-r025-r020-r015_itr3-r010.nc'       
        ]
 
 # b) main output directories
-mod_dir = ['/data/users/diego.bruciaferri/Model_Config/GOSI/AGRIF-NAtl/gosi10p3_025/outputs/u-dm257/',
-           '/data/users/diego.bruciaferri/Model_Config/GOSI/AGRIF-NAtl/gosi10-ls_r20/outputs/u-dt898/',
-           '/data/users/diego.bruciaferri/Model_Config/GOSI/AGRIF-NAtl/gosi10p3_12/outputs/u-dn568/'
+mod_dir = [ROOT + '/simulations/GOSI4/u-dm257/means/',
+           ROOT + '/simulations/GOSI4.L20/u-dt898/means/',
+           ROOT + '/simulations/GOSI12/u-dn568/means/'
           ]
 
 # c) output stems

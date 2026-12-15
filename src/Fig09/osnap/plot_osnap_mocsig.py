@@ -55,7 +55,7 @@ ax = fig.add_subplot(spec[:1])
 
 for e, runid in enumerate([args.runid[0]] + args.runid):
      
-    wrkdir = args.datpath[0] + "/" + runid + "/osnap/"
+    wrkdir = args.datpath[0] + "/simulations/*/" + runid + "/diagnostics/osnap/"
     time = "t"
     sigm = "rho_bins"
     moc = "osnap_moc_sig"
@@ -65,7 +65,7 @@ for e, runid in enumerate([args.runid[0]] + args.runid):
        #obs_stem = 'obs_west' if 'west' in args.stem[0] else 'obs_east'
        cpltname, cpltcolor = 'obs', 'black'
        print(f"Name: {cpltname}, Color: {cpltcolor}")
-       ds = xr.open_dataset(wrkdir+args.prefix[0]+"_"+args.stem[0]+"_obs.nc")
+       ds = xr.open_dataset(args.datpath[0]+"/obs/OSNAP/"+args.prefix[0]+"_"+args.stem[0]+"_obs.nc")
        startdate = np.datetime_as_string(ds.time_centered.isel(t=0).values)[:10]
        enddate   = np.datetime_as_string(ds.time_centered.isel(t=-1).values)[:10]
     else:

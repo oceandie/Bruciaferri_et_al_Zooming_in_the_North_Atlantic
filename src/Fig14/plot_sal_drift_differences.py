@@ -6,21 +6,23 @@ import cartopy.crs as ccrs
 import cmocean
 from utils import plot_field, e3_to_dep
 from scipy import interpolate
+import os
+ROOT = os.environ["NATL_ZOOMS_DATA"]  # root of the Zenodo input archive (NAtl_zooms_data/)
 
 # Input settings -----------------------------------------------------------------
 
 # a) Geometry files
-domm = ['/data/users/diego.bruciaferri/Model_Config/GOSI/GOSI10_input_files/p3.0/domain_cfg_MEs_novf_4env_2930_r12_r16-r075-r040-r035_it2-r030.nc',
-        '/data/users/diego.bruciaferri/Model_Config/GOSI/AGRIF-NAtl/gosi10-gs_r12/closea_gosi10p3/domain_cfg.nc',
-        '/data/users/diego.bruciaferri/Model_Config/GOSI/AGRIF-NAtl/gosi10-ls_r20/closea_gosi10p3/domain_cfg.nc',
-        '/data/users/diego.bruciaferri/Model_Config/GOSI/AGRIF-NAtl/gosi10-gb_r20/closea_gosi10p3/loc_MEs/domain_cfg.nc',
+domm = ['/path/to/zenodo_15634496/domain_cfg_MEs_novf_4env_2930_r12_r16-r075-r040-r035_it2-r030.nc',
+        ROOT + '/domains/G12/domain_cfg.nc',
+        ROOT + '/domains/L20/domain_cfg.nc',
+        ROOT + '/domains/M20/loc_MEs/domain_cfg.nc',
        ]
        
 # c) main output directories
-mod_dir = ['/home/users/laura.jackson/workspace3/Nested26/Slevels/', 
-           '/home/users/laura.jackson/workspace3/Nested26/Slevels/', 
-           '/home/users/laura.jackson/workspace3/Nested26/Slevels/',
-           '/home/users/laura.jackson/workspace3/Nested26/Slevels/', 
+mod_dir = [ROOT + '/simulations/GOSI4/u-dm257/diagnostics/salinity_drift/', 
+           ROOT + '/simulations/GOSI4.G12/u-do946/diagnostics/salinity_drift/', 
+           ROOT + '/simulations/GOSI4.L20/u-dt898/diagnostics/salinity_drift/',
+           ROOT + '/simulations/GOSI4.M20/u-do240/diagnostics/salinity_drift/', 
           ]
 
 # d) output stems

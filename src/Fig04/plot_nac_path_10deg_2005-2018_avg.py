@@ -7,20 +7,22 @@ import cartopy.crs as ccrs
 from cartopy.mpl.gridliner import LATITUDE_FORMATTER, LONGITUDE_FORMATTER
 import cartopy.mpl.ticker as ctk
 import cartopy.feature as feature
+import os
+ROOT = os.environ["NATL_ZOOMS_DATA"]  # root of the Zenodo input archive (NAtl_zooms_data/)
 
 # Input settings -----------------------------------------------------------------
 # a) WOA13v2
-woaf = '/data/users/nemo/obs_data/NOAA_WOA13v2/1955-2012/025/orca025/woa13v2.omip-clim.con_tem_gosi10p1-025_flooded.nc'
+woaf = ROOT + '/obs/WOA13v2/orca025/woa13v2.omip-clim.con_tem_gosi10p1-025_flooded.nc'
 
 # b) 025 horiz. grid coordinates
-dom04  = '/data/users/nemo/data/observations/ocean/NOAA_WOA13v2/1955-2012/025/orca025/mesh_mask_eORCA025_v3.2_r42.nc'
-dom12 =  '/data/users/diego.bruciaferri/Model_Config/GOSI/GOSI10_input_files/eORCA12/p3.0/domain_cfg_12_MEs_novf_4env_2930_r12_r16-r075-r040-r035-r030-r025-r020-r015_itr3-r010.nc'
+dom04  = ROOT + '/obs/WOA13v2/orca025/mesh_mask_eORCA025_v3.2_r42.nc'
+dom12 =  '/path/to/zenodo_25010184/domain_cfg_12_MEs_novf_4env_2930_r12_r16-r075-r040-r035-r030-r025-r020-r015_itr3-r010.nc'
       
 # c) main output directories
-mod_dir = ['/data/users/diego.bruciaferri/Model_Config/GOSI/AGRIF-NAtl/gosi10p3_025/outputs/u-dm257/',
-           '/data/users/diego.bruciaferri/Model_Config/GOSI/AGRIF-NAtl/gosi10-gs_r12/outputs/u-do946/',
+mod_dir = [ROOT + '/simulations/GOSI4/u-dm257/means/',
+           ROOT + '/simulations/GOSI4.G12/u-do946/means/',
            #'/data/users/diego.bruciaferri/Model_Config/GOSI/AGRIF-NAtl/gosi10na+/v2/outputs/u-ds686/',
-           '/data/users/diego.bruciaferri/Model_Config/GOSI/AGRIF-NAtl/gosi10p3_12/outputs/u-dn568/',
+           ROOT + '/simulations/GOSI12/u-dn568/means/',
           ]
 
 # d) output stems

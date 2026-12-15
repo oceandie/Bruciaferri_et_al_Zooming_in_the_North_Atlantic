@@ -1,6 +1,7 @@
 #!/bin/bash
 
-DATPATH="/data/users/diego.bruciaferri/done_OK/"
+# NATL_ZOOMS_DATA = root of the Zenodo input archive (NAtl_zooms_data/)
+DATPATH="${NATL_ZOOMS_DATA}"
 RUNIDS="u-do946 u-dt898 u-do240"
 KEY="do946_dt898_do240"
 

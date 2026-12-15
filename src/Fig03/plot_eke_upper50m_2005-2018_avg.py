@@ -1,4 +1,6 @@
 import sys
+import os
+ROOT = os.environ["NATL_ZOOMS_DATA"]  # root of the Zenodo input archive (NAtl_zooms_data/)
 sys.path.append('../')
 import numpy as np
 import xarray as xr
@@ -13,15 +15,15 @@ from scipy import interpolate
 # Input settings
 # a) grid coordinates
 
-domf = ['/data/users/diego.bruciaferri/Model_Config/GOSI/GOSI10_input_files/p3.0/domain_cfg_MEs_novf_4env_2930_r12_r16-r075-r040-r035_it2-r030.nc',
-        '/data/users/diego.bruciaferri/Model_Config/GOSI/AGRIF-NAtl/gosi10na+/v2/domain_cfg.nc',
-        '/data/users/diego.bruciaferri/Model_Config/GOSI/AGRIF-NAtl/gosi10-gs_r12/closea_gosi10p3/domain_cfg.nc'       
+domf = ['/path/to/zenodo_15634496/domain_cfg_MEs_novf_4env_2930_r12_r16-r075-r040-r035_it2-r030.nc',
+        ROOT + '/domains/NA+/domain_cfg.nc',
+        ROOT + '/domains/G12/domain_cfg.nc'       
        ]
 
 # b) main output directories
-mod_dir = ['/data/users/diego.bruciaferri/Model_Config/GOSI/AGRIF-NAtl/gosi10p3_025/outputs/u-dm257/',
-           '/data/users/diego.bruciaferri/Model_Config/GOSI/AGRIF-NAtl/gosi10na+/v2/outputs/u-ds686/',
-           '/data/users/diego.bruciaferri/Model_Config/GOSI/AGRIF-NAtl/gosi10-gs_r12/outputs/u-do946/'
+mod_dir = [ROOT + '/simulations/GOSI4/u-dm257/means/',
+           ROOT + '/simulations/GOSI4.NA+/u-ds686/means/',
+           ROOT + '/simulations/GOSI4.G12/u-do946/means/'
           ]
 
 # c) output stems

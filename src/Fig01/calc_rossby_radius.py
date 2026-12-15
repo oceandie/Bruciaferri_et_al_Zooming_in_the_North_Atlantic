@@ -7,8 +7,9 @@ import os
 from oceanmodes import baroclinic
 
 from matplotlib import pyplot as plt
+ROOT = os.environ["NATL_ZOOMS_DATA"]  # root of the Zenodo input archive (NAtl_zooms_data/)
 
-domcfg = '/path/to/mesh_mask_eORCA025_v3.2_r42.nc'
+domcfg = ROOT + '/obs/WOA13v2/orca025/mesh_mask_eORCA025_v3.2_r42.nc'
 
 ds_dom = xr.open_dataset(domcfg, decode_times=False).squeeze()
 
@@ -35,8 +36,8 @@ print(ni,nj,nk)
 p_t = gsw.p_from_z(-z_t, lat)
 f0 = gsw.f(lat)
 
-FileS = '/path/to/woa13v2.omip-clim.abs_sal_gosi10p1-025_flooded.nc'
-FileT = '/path/to/woa13v2.omip-clim.con_tem_gosi10p1-025_flooded.nc'
+FileS = ROOT + '/obs/WOA13v2/orca025/woa13v2.omip-clim.abs_sal_gosi10p1-025_flooded.nc'
+FileT = ROOT + '/obs/WOA13v2/orca025/woa13v2.omip-clim.con_tem_gosi10p1-025_flooded.nc'
 ds_S = xr.open_dataset(FileS, decode_times=False).squeeze()
 #ds_S = ds_S.rename_dims({'lon':'x','lat':'y'})
 ds_S = ds_S.isel({'x':slice(i1,i2),

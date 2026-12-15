@@ -1,4 +1,6 @@
 import sys
+import os
+ROOT = os.environ["NATL_ZOOMS_DATA"]  # root of the Zenodo input archive (NAtl_zooms_data/)
 sys.path.append('../')
 import numpy as np
 import xarray as xr
@@ -10,9 +12,9 @@ import cmocean
 from utils import plot_2vars 
 
 
-obs_f1 = "/data/users/diego.bruciaferri/Datasets/MLD/de_Boyer_Montegut/2004/mld_dr003_ref10m.nc"
-obs_f2 = "/data/users/diego.bruciaferri/Datasets/EKE/GlobCurrent/cmems_obs-mob_glo_phy-cur_my_0.25deg_P1D-m_multi-vars_179.88W-179.88E_89.88S-89.88N_0.00m_average_2008-2018_eke_v2.nc"
-domf = '/data/users/diego.bruciaferri/Model_Config/GOSI/AGRIF-NAtl/gosi10na+/v1/domain_cfg.nc'
+obs_f1 = ROOT + "/obs/MLD_deBoyerMontegut/mld_dr003_ref10m.nc"
+obs_f2 = ROOT + "/obs/GlobCurrent/EKE/cmems_obs-mob_glo_phy-cur_my_0.25deg_P1D-m_multi-vars_179.88W-179.88E_89.88S-89.88N_0.00m_average_2008-2018_eke_v2.nc"
+domf = ROOT + '/domains/NA+/domain_cfg.nc'
 
 dso = xr.open_dataset(obs_f1)
 Lon1 = dso.lon

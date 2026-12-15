@@ -68,7 +68,7 @@ for e, runid in enumerate([args.runid[0]] + args.runid):
        enddate   = np.datetime_as_string(ds.time.values[-1])[:10]
     else:
        # simulations
-       wrkdir = args.datpath[0] + runid + "/rapid_z/"
+       wrkdir = args.datpath[0] + "/simulations/*/" + runid + "/diagnostics/rapid_z/"
        time = "time_counter"
        z = "depthw"
        moc = "amoc_rapid"

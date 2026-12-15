@@ -6,14 +6,16 @@ import cartopy.crs as ccrs
 import cmocean
 from utils import plot_field, e3_to_dep
 from scipy import interpolate
+import os
+ROOT = os.environ["NATL_ZOOMS_DATA"]  # root of the Zenodo input archive (NAtl_zooms_data/)
 
 # Input settings -----------------------------------------------------------------
 # Eddies tracking files
 mod_dir = [
-           '/data/users/diego.bruciaferri/Model_Config/GOSI/AGRIF-NAtl/aviso_eddies/',
-           '/data/users/diego.bruciaferri/Model_Config/GOSI/AGRIF-NAtl/gosi10p3_025/outputs/u-do771/',
-           '/data/users/diego.bruciaferri/Model_Config/GOSI/AGRIF-NAtl/gosi10na+/v2/outputs/u-dt227/',
-           '/data/users/diego.bruciaferri/Model_Config/GOSI/AGRIF-NAtl/gosi10p3_12/outputs/u-dp430/'
+           ROOT + '/obs/AVISO_eddies/',
+           ROOT + '/simulations/GOSI4/u-do771/diagnostics/eddies/',
+           ROOT + '/simulations/GOSI4.NA+/u-dt227/diagnostics/eddies/',
+           ROOT + '/simulations/GOSI12/u-dp430/diagnostics/eddies/'
           ]
 
 

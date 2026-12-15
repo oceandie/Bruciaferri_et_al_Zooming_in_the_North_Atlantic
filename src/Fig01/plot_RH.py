@@ -15,6 +15,7 @@ import xarray as xr
 import cartopy.crs as ccrs
 import cmocean
 from utils import plot_rd, plot_rh
+ROOT = os.environ["NATL_ZOOMS_DATA"]  # root of the Zenodo input archive (NAtl_zooms_data/)
 
 # ==============================================================================
 # Input parameters
@@ -23,8 +24,8 @@ from utils import plot_rd, plot_rh
 # From the zenodo archive: 
 
 
-rdfile = '/path/to/rossby_radius_from_woa13v2_clim.nc'  
-domcfg = '/path/to/mesh_mask_eORCA025_v3.2_r42.nc'
+rdfile = ROOT + '/obs/WOA13v2/orca025/rossby_radius_from_woa13v2_clim.nc'  
+domcfg = ROOT + '/obs/WOA13v2/orca025/mesh_mask_eORCA025_v3.2_r42.nc'
 
 # 3. PLOT
 proj = ccrs.Mercator() 

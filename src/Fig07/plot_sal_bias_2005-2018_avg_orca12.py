@@ -6,16 +6,18 @@ import cartopy.crs as ccrs
 import cmocean
 from utils import plot_field, e3_to_dep
 from scipy import interpolate
+import os
+ROOT = os.environ["NATL_ZOOMS_DATA"]  # root of the Zenodo input archive (NAtl_zooms_data/)
 
 # Input settings -----------------------------------------------------------------
 # a) WOA13v2
-woaf = '/data/users/nemo/data/observations/ocean/NOAA_WOA13v2/1955-2012/025/orca12/woa13v2.omip-clim.abs_sal_gosi10p1-12_flooded.nc'
+woaf = ROOT + '/obs/WOA13v2/orca12/woa13v2.omip-clim.abs_sal_gosi10p1-12_flooded.nc'
 
 # b) 1/12 horiz. grid coordinates
-domf = '/data/users/diego.bruciaferri/Model_Config/GOSI/GOSI10_input_files/eORCA12/p3.0/domain_cfg_12_MEs_novf_4env_2930_r12_r16-r075-r040-r035-r030-r025-r020-r015_itr3-r010.nc'
+domf = '/path/to/zenodo_25010184/domain_cfg_12_MEs_novf_4env_2930_r12_r16-r075-r040-r035-r030-r025-r020-r015_itr3-r010.nc'
        
 # c) main output directories
-mod_dir = ['/data/users/diego.bruciaferri/Model_Config/GOSI/AGRIF-NAtl/gosi10p3_12/outputs/u-dn568/',
+mod_dir = [ROOT + '/simulations/GOSI12/u-dn568/means/',
           ]
 
 # d) output stems
